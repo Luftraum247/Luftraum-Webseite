@@ -7,6 +7,7 @@ import Footer from "@/components/footer"
 import ScrollToTop from "@/components/scroll-to-top"
 import SchemaOrg from "@/components/schema-org"
 import StickyContactBar from "@/components/sticky-contact-bar"
+import OpinlyAnalytics from "@/components/opinly-analytics"
 
 const inter = Inter({ subsets: ["latin"] })
 
@@ -74,6 +75,7 @@ export default function RootLayout({
         <Footer />
         <ScrollToTop />
         <SchemaOrg />
+        <OpinlyAnalytics />
       </body>
     </html>
   )

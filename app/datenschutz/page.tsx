@@ -99,11 +99,28 @@ export default function DatenschutzPage() {
                 </p>
               </Abschnitt>
 
-              <Abschnitt titel="3. Cookies">
+              <Abschnitt titel="3. Cookies und Webanalyse (Opinly)">
                 <p>
-                  Wir setzen auf dieser Website keine Cookies zu Analyse-, Tracking- oder Werbezwecken ein. Soweit
-                  technisch notwendige Speicherungen im Browser erfolgen, dienen diese ausschließlich der Bereitstellung
-                  der Website (§ 25 Abs. 2 TDDDG).
+                  Ohne Ihre Einwilligung setzen wir keine Cookies oder vergleichbaren Speicherungen zu Analysezwecken ein.
+                  Technisch notwendige Speicherungen dienen ausschließlich der Bereitstellung der Website (§ 25 Abs. 2
+                  TDDDG). Dazu gehört auch, dass wir Ihre Entscheidung im Einwilligungs-Hinweis in Ihrem Browser speichern.
+                </p>
+                <p>
+                  Nur wenn Sie im Hinweis auf „Zustimmen“ klicken, laden wir das Analyse-Skript von Opinly
+                  (opinly.ai). Es erfasst, wie unsere Website genutzt wird, z. B. aufgerufene Seiten, Klicks und
+                  abgeschickte Anfragen, und speichert dafür eine zufällige Kennung in Ihrem Browser. Kontaktdaten aus
+                  unserem Formular übermitteln wir dabei nicht an Opinly. Rechtsgrundlage ist Ihre Einwilligung (§ 25
+                  Abs. 1 TDDDG, Art. 6 Abs. 1 lit. a DSGVO). Sie können sie jederzeit über „Cookie-Einstellungen“ unten
+                  auf jeder Seite widerrufen. Weitere Informationen:{" "}
+                  <a
+                    href="https://opinly.ai/privacy"
+                    className="text-blue-400 hover:underline"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Datenschutzerklärung von Opinly
+                  </a>
+                  .
                 </p>
               </Abschnitt>
 
@@ -211,7 +228,7 @@ export default function DatenschutzPage() {
                 <p>Wir verwenden keine automatisierte Entscheidungsfindung und kein Profiling.</p>
               </Abschnitt>
 
-              <p className="text-sm text-gray-400 pt-4 border-t border-zinc-700">Stand: 12.10.2026</p>
+              <p className="text-sm text-gray-400 pt-4 border-t border-zinc-700">Stand: 29.11.2026</p>
             </div>
           </div>
         </div>

@@ -1,3 +1,5 @@
+import { withOpinlyConfig } from "@opinly/next"
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   eslint: {
@@ -16,4 +18,11 @@ const nextConfig = {
   },
 }
 
-export default nextConfig
+// Opinly: Blog unter /blog, Beitragsbilder kommen über /blog-bilder vom Opinly-CDN.
+export default withOpinlyConfig({
+  blogPath: "/blog",
+  imagesPath: "/blog-bilder",
+  companyName: "Luftraum247",
+  cdnNamespace: "UXyMDxCLEdqj_wLaxROxZ",
+  siteUrl: "https://www.luftraum247.de",
+})(nextConfig)

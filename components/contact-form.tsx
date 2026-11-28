@@ -1,7 +1,7 @@
 "use client"
 
 import type React from "react"
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import emailjs from "emailjs-com" 
@@ -33,6 +33,9 @@ export default function ContactForm() {
   })
 
   const [isSubmitting, setIsSubmitting] = useState(false)
+  // Spam-Schutz: unsichtbares Feld, das nur Bots ausfüllen
+  const honeypotRef = useRef<HTMLInputElement>(null)
+  const lastSentRef = useRef(0)
   const [formStatus, setFormStatus] = useState<"idle" | "success" | "error">("idle")
   const [errors, setErrors] = useState<FormErrors>({})
   const [touchedFields, setTouchedFields] = useState<Set<string>>(new Set())
@@ -72,6 +75,12 @@ export default function ContactForm() {
       return
     }
 
+    // Bot erkannt oder zu schnell erneut gesendet: nichts verschicken
+    if (honeypotRef.current?.value || Date.now() - lastSentRef.current < 30000) {
+      setFormStatus("success")
+      return
+    }
+
     setIsSubmitting(true)
 
     try {
@@ -102,6 +111,7 @@ export default function ContactForm() {
         selectedDates: [],
       })
       setTouchedFields(new Set())
+      lastSentRef.current = Date.now()
       setFormStatus("success")
     } catch (error) {
       console.error("EmailJS error:", error)
@@ -199,6 +209,10 @@ export default function ContactForm() {
       )}
 
       <form onSubmit={handleSubmit} className="space-y-6" noValidate>
+        <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
+          <label htmlFor="website">Website</label>
+          <input ref={honeypotRef} id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+        </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <FormField name="name" label="Name" required={true} error={errors.name}>
             <Input

@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import type { ReactNode } from "react"
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/agb" },
   title: "AGB | Luftraum247",
   description:
     "Allgemeine Geschäftsbedingungen von Luftraum247 für Luftaufnahmen, Drohneninspektionen und weitere Drohnendienstleistungen.",

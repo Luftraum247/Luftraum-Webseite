@@ -7,6 +7,7 @@ import BreadcrumbSchema from "@/components/breadcrumb-schema"
 import HashNavigator from "@/components/hash-navigator"
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/dienstleistungen" },
   title: "Drohnen-Dienstleistungen Hannover | Luftraum247 - Professionelle Inspektionen",
   description:
     "Professionelle Drohnen-Dienstleistungen in Hannover und Region: 3D-Vermessung, Thermografie, Industrie-Inspektionen, Bau-Inspektionen, Indoor-Flüge und Luftbildfotografie. Ihr lokaler Experte für Drohneninspektionen.",
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
 
 export default function DienstleistungenPage() {
   const breadcrumbItems = [
-    { name: "Home", url: "https://luftraum247.de/" },
+    { name: "Home", url: "https://www.luftraum247.de/" },
     { name: "Dienstleistungen", url: "https://www.luftraum247.de/dienstleistungen" },
   ]
 

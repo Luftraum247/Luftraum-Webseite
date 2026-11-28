@@ -21,6 +21,7 @@ const documents = [
 ]
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/compliance" },
   title: "Compliance | Luftraum247",
   description:
     "Transparenz und Verantwortung: Compliance-Richtlinien, Ethikkodex und Business Continuity Informationen von Luftraum247.",

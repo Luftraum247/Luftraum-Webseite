@@ -5,6 +5,7 @@ import type { Metadata } from "next"
 import { Star, ArrowRight } from "lucide-react"
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/projekte" },
   title: "Projekte | Luftraum247 - Erfolgreich abgeschlossene Drohneninspektionen",
   description:
     "Sehen Sie sich eine Auswahl unserer erfolgreich abgeschlossenen Projekte an. Von PV-Anlagen über Industrieinspektionen bis hin zu 3D-Vermessungen – überzeugen Sie sich von unserer Expertise.",
@@ -80,8 +81,8 @@ const projects = [
 
 export default function ProjektePage() {
   const breadcrumbItems = [
-    { name: "Home", url: "https://luftraum247.de/" },
-    { name: "Projekte", url: "https://luftraum247.de/projekte" },
+    { name: "Home", url: "https://www.luftraum247.de/" },
+    { name: "Projekte", url: "https://www.luftraum247.de/projekte" },
   ]
 
   return (

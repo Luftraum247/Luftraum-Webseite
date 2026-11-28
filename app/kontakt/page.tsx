@@ -10,6 +10,7 @@ import FAQSchema from "@/components/faq-schema"
 import { faqItems } from "@/lib/faq-items"
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/kontakt" },
   title: "Kontakt | Luftraum247 - Professionelle Drohneninspektionen",
   description:
     "Kontaktieren Sie Luftraum247 für Ihre Drohneninspektionen. Wir beraten Sie gerne zu unseren Dienstleistungen und erstellen Ihnen ein individuelles Angebot.",
@@ -18,8 +19,8 @@ export const metadata: Metadata = {
 
 export default function KontaktPage() {
   const breadcrumbItems = [
-    { name: "Home", url: "https://luftraum247.de/" },
-    { name: "Kontakt", url: "https://luftraum247.de/kontakt" },
+    { name: "Home", url: "https://www.luftraum247.de/" },
+    { name: "Kontakt", url: "https://www.luftraum247.de/kontakt" },
   ]
 
   return (

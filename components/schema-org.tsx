@@ -2,13 +2,13 @@ export default function SchemaOrg() {
   const localBusinessSchema = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
-    "@id": "https://luftraum247.de/#organization",
+    "@id": "https://www.luftraum247.de/#organization",
     name: "Luftraum247",
     alternateName: "Luftraum247 Drohnen Services und Solutions",
     description:
       "Professionelle Drohneninspektionen, 3D-Vermessung und Thermografie aus Hannover, deutschlandweit tätig.",
-    url: "https://luftraum247.de",
-    logo: "https://luftraum247.de/logo.png",
+    url: "https://www.luftraum247.de",
+    logo: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/cropped-logo-web-eQsIxjFY5YXLGz2AV1ztikm7VmQ69g.png",
     image:
       "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/dji-matrice-m30t-hochspannungsnetz-p5rp0GUZ1lfcXKsofC0u9IEqs3dIS3.webp",
     telephone: "+49 (0) 123 456789",
@@ -47,7 +47,7 @@ export default function SchemaOrg() {
     "@type": "Service",
     serviceType: "Drohneninspektionen",
     provider: {
-      "@id": "https://luftraum247.de/#organization",
+      "@id": "https://www.luftraum247.de/#organization",
     },
     areaServed: "Deutschland",
     description:

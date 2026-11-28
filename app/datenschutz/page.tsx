@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import type { ReactNode } from "react"
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/datenschutz" },
   title: "Widerrufsbelehrung | Luftraum247",
   description: "Widerrufsbelehrung und Muster-Widerrufsformular für Verbraucher bei Luftraum247.",
   robots: "noindex, follow",

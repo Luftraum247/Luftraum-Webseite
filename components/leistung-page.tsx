@@ -188,7 +188,7 @@ export default function LeistungPage({ leistung: l }: { leistung: Leistung }) {
                 }`}
               >
                 {i === 0 && (
-                  <span className="mb-3 w-fit rounded-full bg-blue-600 px-3 py-1 text-xs font-semibold">Am häufigsten gewählt</span>
+                  <span className="mb-3 w-fit rounded-full bg-blue-600 px-3 py-1 text-xs font-semibold">Einstiegspaket</span>
                 )}
                 <h3 className="text-xl font-bold">{p.name}</h3>
                 <p className="mt-2 text-2xl font-bold text-blue-300">{p.preis}</p>

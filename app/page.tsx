@@ -8,6 +8,19 @@ import TestimonialsCarousel from "@/components/testimonials-carousel"
 import FAQSchema from "@/components/faq-schema"
 import ProvenExpertSeal from "@/components/proven-expert-seal"
 import { faqItems } from "@/lib/faq-items"
+import type { Metadata } from "next"
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+  title: "Drohnen-Dienstleister Hannover: Inspektion & Vermessung | Luftraum247",
+  description:
+    "Drohneninspektion, PV-Thermografie und 3D-Vermessung aus Hannover, deutschlandweit. Ohne Gerüst, Ergebnisse in 24–48 Stunden, LBA-registriert und bis 5 Mio. € versichert.",
+  openGraph: {
+    title: "Drohnen-Dienstleister Hannover: Inspektion & Vermessung | Luftraum247",
+    description:
+      "Drohneninspektion, PV-Thermografie und 3D-Vermessung aus Hannover, deutschlandweit. Ohne Gerüst, Ergebnisse in 24–48 Stunden.",
+  },
+}
 
 export default function Home() {
   return (

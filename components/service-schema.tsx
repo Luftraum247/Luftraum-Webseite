@@ -11,7 +11,7 @@ export default function ServiceSchema({ serviceName, description, price, imageUr
     "@type": "Service",
     name: serviceName,
     provider: {
-      "@id": "https://luftraum247.de/#organization",
+      "@id": "https://www.luftraum247.de/#organization",
     },
     description: description,
     image: imageUrl,

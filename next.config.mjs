@@ -2,6 +2,22 @@ import { withOpinlyConfig } from "@opinly/next"
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Sicherheits-Header für alle Seiten
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
+          { key: "Content-Security-Policy", value: "frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'" },
+        ],
+      },
+    ]
+  },
+  poweredByHeader: false,
   eslint: {
     ignoreDuringBuilds: true,
   },

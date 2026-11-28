@@ -6,6 +6,7 @@ import BreadcrumbSchema from "@/components/breadcrumb-schema"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/ueber-uns" },
   title: "Über uns | Luftraum247 - Ihre Partner aus der Vogelperspektive",
   description:
     "Lernen Sie Jorge Marques und das Team von Luftraum247 kennen. Erfahren Sie mehr über unsere Geschichte, Mission und wie wir zu Ihrem zuverlässigen Partner für Drohneninspektionen wurden.",
@@ -15,8 +16,8 @@ export const metadata: Metadata = {
 
 export default function UeberUnsPage() {
   const breadcrumbItems = [
-    { name: "Home", url: "https://luftraum247.de/" },
-    { name: "Über uns", url: "https://luftraum247.de/ueber-uns" },
+    { name: "Home", url: "https://www.luftraum247.de/" },
+    { name: "Über uns", url: "https://www.luftraum247.de/ueber-uns" },
   ]
 
   const droneFleet = [

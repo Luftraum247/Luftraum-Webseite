@@ -25,7 +25,7 @@ const ServiceAccordion: React.FC<ServiceAccordionProps> = ({ id, title, price, s
         serviceName={title}
         description={shortDescription}
         price={price}
-        imageUrl={`https://luftraum247.de${image}`}
+        imageUrl={`https://www.luftraum247.de${image}`}
       />
       <div className="grid md:grid-cols-3 gap-4">
         {/* Image Section - Always visible */}

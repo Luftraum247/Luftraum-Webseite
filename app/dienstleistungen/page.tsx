@@ -7,16 +7,17 @@ import BreadcrumbSchema from "@/components/breadcrumb-schema"
 import HashNavigator from "@/components/hash-navigator"
 
 export const metadata: Metadata = {
-  title: "Drohnen-Dienstleistungen Hannover | Luftraum247 - Professionelle Inspektionen",
+  alternates: { canonical: "/dienstleistungen" },
+  title: "Drohnendienstleistungen & Drohneninspektion | Luftraum247 Hannover",
   description:
-    "Professionelle Drohnen-Dienstleistungen in Hannover und Region: 3D-Vermessung, Thermografie, Industrie-Inspektionen, Bau-Inspektionen, Indoor-Flüge und Luftbildfotografie. Ihr lokaler Experte für Drohneninspektionen.",
+    "Alle Drohnendienstleistungen im Überblick: Dach- und Gebäudeinspektion, PV-Thermografie, 3D-Vermessung, Industrie- und Indoor-Inspektion. Aus Hannover, deutschlandweit. Jetzt Angebot anfragen.",
   keywords:
     "3D-Vermessung Hannover, Thermografie Hannover, Industrie-Inspektionen Hannover, Bau-Inspektionen Hannover, Indoor-Flüge Hannover, Luftbildfotografie Hannover, Drohneninspektionen Hannover",
 }
 
 export default function DienstleistungenPage() {
   const breadcrumbItems = [
-    { name: "Home", url: "https://luftraum247.de/" },
+    { name: "Home", url: "https://www.luftraum247.de/" },
     { name: "Dienstleistungen", url: "https://www.luftraum247.de/dienstleistungen" },
   ]
 

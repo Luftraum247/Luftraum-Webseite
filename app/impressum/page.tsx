@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import type { ReactNode } from "react"
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/impressum" },
   title: "Impressum | Luftraum247",
   description:
     "Impressum und rechtliche Informationen zu Luftraum247, Ihrem Partner für professionelle Drohneninspektionen.",

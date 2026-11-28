@@ -18,6 +18,16 @@ const TAG = blogConfig.tagPrefix ?? "tag"
 
 // Ein gemeinsamer Lader für Seite und Metadaten. Next.js fasst die Abrufe zusammen.
 const load = cache(async (slug: string[] = []) => {
+  try {
+    return await loadFromOpinly(slug)
+  } catch (err) {
+    // Opinly nicht erreichbar oder Schlüssel ungültig: Seite nicht abstürzen lassen.
+    console.error("[opinly] Blog konnte nicht geladen werden:", err)
+    return slug.length === 0 ? { type: "home" as const, posts: [] as Post[] } : { type: "not-found" as const }
+  }
+})
+
+async function loadFromOpinly(slug: string[]) {
   if (!hasOpinlyKey) {
     return slug.length === 0 ? { type: "home" as const, posts: [] as Post[] } : { type: "not-found" as const }
   }
@@ -56,7 +66,7 @@ const load = cache(async (slug: string[] = []) => {
     return { type: "post" as const, data: post }
   }
   return { type: "not-found" as const }
-})
+}
 
 export async function generateMetadata(
   { params }: { params: Promise<Params> },

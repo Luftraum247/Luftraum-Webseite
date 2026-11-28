@@ -86,6 +86,16 @@ export default function Navbar() {
               Blog
             </Link>
             <Link
+              href="/preise"
+              className={`relative py-2 text-white hover:text-blue-400 transition-colors ${
+                pathname === "/preise"
+                  ? "text-blue-400 font-medium after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-blue-400"
+                  : ""
+              }`}
+            >
+              Preise
+            </Link>
+            <Link
               href="/kontakt"
               className={`relative py-2 text-white hover:text-blue-400 transition-colors ${
                 pathname === "/kontakt"
@@ -165,6 +175,16 @@ export default function Navbar() {
                 }`}
               >
                 Blog
+              </Link>
+              <Link
+                href="/preise"
+                className={`text-white hover:text-blue-400 transition-colors py-2 ${
+                  pathname === "/preise"
+                    ? "text-blue-400 font-medium bg-zinc-800 px-3 py-2 rounded-md border-l-4 border-blue-400"
+                    : ""
+                }`}
+              >
+                Preise
               </Link>
               <Link
                 href="/kontakt"

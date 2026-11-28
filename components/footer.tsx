@@ -60,43 +60,33 @@ export default function Footer() {
             <h3 className="text-lg font-semibold mb-6">Dienstleistungen</h3>
             <ul className="space-y-3">
               <li>
-                <Link
-                  href="/dienstleistungen#3d-vermessung"
-                  className="text-gray-400 hover:text-blue-400 transition-colors"
-                >
-                  3D-Vermessung und Kartierung
+                <Link href="/pv-thermografie" className="text-gray-400 hover:text-blue-400 transition-colors">
+                  PV-Thermografie
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/dienstleistungen#thermografie"
-                  className="text-gray-400 hover:text-blue-400 transition-colors"
-                >
-                  Thermografie
+                <Link href="/dachinspektion-drohne" className="text-gray-400 hover:text-blue-400 transition-colors">
+                  Dach- & Gebäudeinspektion
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/dienstleistungen#industrie-inspektionen"
-                  className="text-gray-400 hover:text-blue-400 transition-colors"
-                >
-                  Industrie Inspektionen
+                <Link href="/drohnenvermessung" className="text-gray-400 hover:text-blue-400 transition-colors">
+                  3D-Vermessung
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/dienstleistungen#bau-immobilien"
-                  className="text-gray-400 hover:text-blue-400 transition-colors"
-                >
-                  Bau und Immobilieninspektionen
+                <Link href="/indoor-inspektion" className="text-gray-400 hover:text-blue-400 transition-colors">
+                  Indoor & Rauchmelder
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/dienstleistungen#indoor-fluge"
-                  className="text-gray-400 hover:text-blue-400 transition-colors"
-                >
-                  Indoor-Flüge
+                <Link href="/dienstleistungen#industrie-inspektionen" className="text-gray-400 hover:text-blue-400 transition-colors">
+                  Industrie-Inspektionen
+                </Link>
+              </li>
+              <li>
+                <Link href="/preise" className="text-gray-400 hover:text-blue-400 transition-colors">
+                  Preise
                 </Link>
               </li>
             </ul>

@@ -4,7 +4,8 @@ import type React from "react"
 import { useState, useEffect, useRef } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import emailjs from "emailjs-com" 
+import emailjs from "emailjs-com"
+import { trackEvent } from "@/components/opinly-analytics"
 import { Textarea } from "@/components/ui/textarea"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { CheckCircle2, AlertCircle, ChevronDown, ChevronUp } from "lucide-react"
@@ -112,6 +113,12 @@ export default function ContactForm() {
       })
       setTouchedFields(new Set())
       lastSentRef.current = Date.now()
+      // Conversion für Opinly (nur Kategorie und Leistung, keine Kontaktdaten)
+      trackEvent("generate_lead", {
+        method: "kontaktformular",
+        service: formState.service || undefined,
+        company_type: formState.companyType || undefined,
+      })
       setFormStatus("success")
     } catch (error) {
       console.error("EmailJS error:", error)

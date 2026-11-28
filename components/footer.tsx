@@ -1,6 +1,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone } from "lucide-react"
+import ConsentSettingsLink from "@/components/consent-settings-link"
 import ProvenExpertSeal from "./proven-expert-seal"
 
 export default function Footer() {
@@ -186,6 +187,7 @@ export default function Footer() {
             <Link href="/compliance" className="text-gray-500 hover:text-blue-400 text-sm transition-colors">
               Compliance
             </Link>
+            <ConsentSettingsLink className="text-gray-500 hover:text-blue-400 text-sm transition-colors" />
           </div>
         </div>
       </div>

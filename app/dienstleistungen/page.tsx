@@ -401,6 +401,30 @@ export default function DienstleistungenPage() {
         </div>
       </section>
 
+      {/* Schnellzugriff auf die Leistungsseiten */}
+      <section className="border-t border-zinc-800 bg-zinc-950 py-8">
+        <div className="container mx-auto px-4">
+          <p className="mb-4 text-sm font-semibold text-blue-300">Direkt zu unseren Schwerpunkten</p>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            {[
+              ["/pv-thermografie", "PV-Thermografie"],
+              ["/dachinspektion-drohne", "Dach- & Gebäudeinspektion"],
+              ["/drohnenvermessung", "3D-Vermessung"],
+              ["/indoor-inspektion", "Indoor & Rauchmelder"],
+              ["/preise", "Alle Preise"],
+            ].map(([href, label]) => (
+              <Link
+                key={href}
+                href={href}
+                className="rounded-lg border border-zinc-800 bg-zinc-900 px-4 py-3 font-medium text-white transition-colors hover:border-blue-500 hover:text-blue-300"
+              >
+                {label} →
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Erklärvideo */}
       <section className="py-10 bg-zinc-950 border-y border-zinc-800">
         <div className="container mx-auto px-4">

@@ -76,6 +76,16 @@ export default function Navbar() {
               Projekte
             </Link>
             <Link
+              href="/blog"
+              className={`relative py-2 text-white hover:text-blue-400 transition-colors ${
+                pathname?.startsWith("/blog")
+                  ? "text-blue-400 font-medium after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-blue-400"
+                  : ""
+              }`}
+            >
+              Blog
+            </Link>
+            <Link
               href="/kontakt"
               className={`relative py-2 text-white hover:text-blue-400 transition-colors ${
                 pathname === "/kontakt"
@@ -145,6 +155,16 @@ export default function Navbar() {
                 }`}
               >
                 Projekte
+              </Link>
+              <Link
+                href="/blog"
+                className={`text-white hover:text-blue-400 transition-colors py-2 ${
+                  pathname?.startsWith("/blog")
+                    ? "text-blue-400 font-medium bg-zinc-800 px-3 py-2 rounded-md border-l-4 border-blue-400"
+                    : ""
+                }`}
+              >
+                Blog
               </Link>
               <Link
                 href="/kontakt"

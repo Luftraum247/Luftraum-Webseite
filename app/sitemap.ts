@@ -1,9 +1,31 @@
 import type { MetadataRoute } from "next"
+import { buildSitemapEntries } from "@opinly/shared"
+import { getOpinly, hasOpinlyKey, blogConfig } from "@/lib/opinly"
 
-export default function sitemap(): MetadataRoute.Sitemap {
+// Wird stündlich neu erzeugt; der Opinly-Webhook aktualisiert sie zusätzlich sofort.
+export const revalidate = 3600
+
+// Blogbeiträge aus Opinly. Fehlt der Schlüssel oder ist Opinly nicht erreichbar,
+// bleibt die Sitemap trotzdem gültig, nur ohne Blog.
+async function blogEntries(): Promise<MetadataRoute.Sitemap> {
+  if (!hasOpinlyKey) return []
+  try {
+    const routes = await getOpinly().routes()
+    return buildSitemapEntries(routes, blogConfig).map((e) => ({
+      url: e.url,
+      lastModified: e.lastModified,
+      changeFrequency: "weekly" as const,
+      priority: 0.6,
+    }))
+  } catch {
+    return []
+  }
+}
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://www.luftraum247.de"
 
-  return [
+  const pages: MetadataRoute.Sitemap = [
     {
       url: baseUrl,
       lastModified: new Date(),
@@ -41,6 +63,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: `${baseUrl}/blog`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.7,
+    },
+    {
       url: `${baseUrl}/datenschutz`,
       lastModified: new Date(),
       changeFrequency: "yearly",
@@ -59,4 +87,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.3,
     },
   ]
+
+  return [...pages, ...(await blogEntries())]
 }

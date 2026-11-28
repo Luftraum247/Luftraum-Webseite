@@ -6,7 +6,7 @@ import { opinlyConfig } from "@opinly/next"
 export const hasOpinlyKey = Boolean(process.env.OPINLY_API_KEY)
 
 // Alle Abrufe werden mit dem Tag "opinly" zwischengespeichert. Der Webhook unter
-// /api/opinly leert diesen Speicher, sobald in Opinly ein Beitrag erscheint oder sich ändert.
+// /api/opinly leert diesen Speicher sofort; ohne Webhook wird er spätestens nach einer Stunde erneuert.
 // Der Client wird erst beim ersten Abruf erzeugt, weil er ohne Schlüssel sofort abbricht.
 let client: ReturnType<typeof createOpinlyClient> | undefined
 export const getOpinly = () =>
@@ -15,7 +15,7 @@ export const getOpinly = () =>
       fetch(input, {
         ...init,
         cache: "force-cache",
-        next: { tags: ["opinly"] },
+        next: { tags: ["opinly"], revalidate: 3600 },
       }),
   }))
 

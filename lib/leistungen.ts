@@ -1,7 +1,7 @@
 // Inhalte der Leistungsseiten. Alle Angaben (Pakete, Preise, Normen, Projekte)
 // stammen aus den bestehenden Seiten /dienstleistungen und /projekte.
 
-export type Paket = { name: string; preis: string; text: string; punkte: string[] }
+export type Paket = { name: string; preis: string; brutto?: string; text: string; punkte: string[] }
 export type Faq = { question: string; answer: string }
 export type Leistung = {
   slug: string
@@ -10,6 +10,7 @@ export type Leistung = {
   metaDescription: string
   h1: string
   intro: string
+  abPreis: string
   bild: string
   bildAlt: string
   vorteile: { titel: string; text: string }[]
@@ -24,10 +25,11 @@ export type Leistung = {
 export const leistungen: Leistung[] = [
   {
     slug: "pv-thermografie",
+    abPreis: "ab 199 € zzgl. MwSt.",
     navName: "PV-Thermografie",
     metaTitle: "PV-Thermografie per Drohne in Hannover & bundesweit | Luftraum247",
     metaDescription:
-      "Thermografie für Photovoltaikanlagen per Drohne nach DIN VDE V 0126-23-3: Hotspots, defekte Module und Verschmutzung erkennen. Ab 199 € privat, ab 299 € gewerblich.",
+      "PV-Thermografie per Drohne nach DIN VDE V 0126-23-3: Hotspots, defekte Module und Verschmutzung erkennen. Ab 199 € netto, Gewerbe bis 100 kWp ab 549 € netto. Anfahrt bis 30 km frei.",
     h1: "PV-Thermografie per Drohne",
     intro:
       "Der Wechselrichter zeigt nur Summen. Ein einzelnes defektes Modul, eine überhitzte Bypass-Diode oder starke Verschmutzung fällt dort oft erst auf, wenn der Ertrag schon spürbar fehlt. Mit der Wärmebildkamera an der Drohne sehen wir jedes Modul einzeln: schnell, ohne Gerüst und ohne Ihre Anlage abzuschalten.",
@@ -61,7 +63,8 @@ export const leistungen: Leistung[] = [
     pakete: [
       {
         name: "PV-Thermografie Basis",
-        preis: "Ab 199 € (Privat) / ab 299 € (Gewerblich)",
+        preis: "Ab 199 € privat / ab 299 € gewerblich, zzgl. MwSt.",
+        brutto: "Inkl. 19 % MwSt.: ab 236,81 € privat / ab 355,81 € gewerblich",
         text: "Für Einfamilienhäuser und Kleingewerbe mit 0–20 kWp nach DIN VDE V 0126-23-3. Der Preis richtet sich nach der Anlagengröße in kWp.",
         punkte: [
           "Thermografische Inspektion der kompletten Anlage",
@@ -69,6 +72,19 @@ export const leistungen: Leistung[] = [
           "Mehrseitiges PDF-Übergabeprotokoll",
           "Hotspot-Identifikation",
           "Handlungsempfehlungen",
+        ],
+      },
+      {
+        name: "PV-Thermografie Gewerbe",
+        preis: "Ab 549 € zzgl. MwSt.",
+        brutto: "653,31 € inkl. 19 % MwSt.",
+        text: "Für gewerbliche Dachanlagen von 21 bis 100 kWp nach DIN VDE V 0126-23-3. Größere Anlagen auf Anfrage.",
+        punkte: [
+          "Thermografische Inspektion der kompletten Anlage",
+          "Hotspot-Identifikation mit Modulzuordnung",
+          "Mehrseitiges PDF-Übergabeprotokoll",
+          "Handlungsempfehlungen",
+          "10 % Kombi-Rabatt mit Reinigung oder Wartungsvertrag",
         ],
       },
       {
@@ -81,6 +97,7 @@ export const leistungen: Leistung[] = [
           "Professionelle Wartung und Reinigung",
           "Elektrotechnische Prüfung durch zertifizierte Partner",
           "Flexible Wartungsverträge",
+          "10 % Kombi-Rabatt auf Thermografie + Reinigung oder bei Wartungsvertrag",
         ],
       },
     ],
@@ -94,7 +111,7 @@ export const leistungen: Leistung[] = [
       {
         question: "Was kostet eine PV-Thermografie per Drohne?",
         answer:
-          "Das Basis-Paket für Anlagen bis 20 kWp beginnt bei 199 € für Privatkunden und 299 € für Gewerbekunden. Der genaue Preis hängt von der Anlagengröße ab. Für größere Anlagen und Solar Care Plus erstellen wir ein individuelles Angebot, in der Regel innerhalb von 24–48 Stunden.",
+          "Das Basis-Paket für Anlagen bis 20 kWp beginnt bei 199 € für Privatkunden und 299 € für Gewerbekunden, jeweils zzgl. 19 % MwSt. Gewerbliche Anlagen von 21 bis 100 kWp prüfen wir ab 549 € zzgl. MwSt. Für größere Anlagen und Solar Care Plus erstellen wir ein individuelles Angebot, in der Regel innerhalb von 24–48 Stunden. In Kombination mit Reinigung oder Wartungsvertrag erhalten Sie 10 % Rabatt.",
       },
       {
         question: "Was erkennt die Thermografie, was der Wechselrichter nicht meldet?",
@@ -121,10 +138,11 @@ export const leistungen: Leistung[] = [
   },
   {
     slug: "dachinspektion-drohne",
+    abPreis: "ab 299 € zzgl. MwSt.",
     navName: "Dach- & Gebäudeinspektion",
     metaTitle: "Dachinspektion & Gebäudeinspektion mit Drohne | Luftraum247 Hannover",
     metaDescription:
-      "Dach-, Fassaden- und Gebäudeinspektion per Drohne ohne Gerüst, auch nach VDI 6200. Hochauflösende Bilder, klarer Bericht. Immobilien-Inspektion ab 299 €, VDI 6200 ab 449 €.",
+      "Dach-, Fassaden- und Gebäudeinspektion per Drohne ohne Gerüst, auch nach VDI 6200. Hochauflösende Bilder, klarer Bericht. Immobilien-Inspektion ab 299 €, VDI 6200 ab 449 € (netto).",
     h1: "Dachinspektion und Gebäudeinspektion mit Drohne",
     intro:
       "Ein Gerüst oder eine Hebebühne kostet Zeit, Geld und Genehmigungen, und von unten sieht man ein Flachdach trotzdem nicht. Mit der Drohne erfassen wir Dächer, Fassaden und ganze Hallen in hoher Auflösung, dokumentieren Schäden nachvollziehbar und liefern Ihnen eine Grundlage für Reparatur, Versicherung oder Bauwerksprüfung.",
@@ -158,7 +176,8 @@ export const leistungen: Leistung[] = [
     pakete: [
       {
         name: "Immobilien-Inspektion",
-        preis: "Ab 299 €",
+        preis: "Ab 299 € zzgl. MwSt.",
+        brutto: "355,81 € inkl. 19 % MwSt.",
         text: "Detaillierte Gebäudeinspektion ohne Gerüst für Bewertung, Kauf und Schadensbegutachtung.",
         punkte: [
           "Dach- und Fassadeninspektion",
@@ -170,7 +189,8 @@ export const leistungen: Leistung[] = [
       },
       {
         name: "Bauwerksprüfung nach VDI 6200",
-        preis: "Ab 449 €",
+        preis: "Ab 449 € zzgl. MwSt.",
+        brutto: "534,31 € inkl. 19 % MwSt.",
         text: "Normgerechte Prüfung von Hallen und Gewerbebauten mit Drohnentechnik.",
         punkte: [
           "Systematische Überprüfung der Standsicherheit",
@@ -182,7 +202,8 @@ export const leistungen: Leistung[] = [
       },
       {
         name: "Gebäude-Thermografie",
-        preis: "Ab 499 €",
+        preis: "Ab 389 € zzgl. MwSt.",
+        brutto: "462,91 € inkl. 19 % MwSt.",
         text: "Wärmebildanalyse für Gebäude bis 5.000 m² zur Suche nach Wärmeverlusten.",
         punkte: [
           "Energieeffizienz-Analyse",
@@ -202,7 +223,7 @@ export const leistungen: Leistung[] = [
       {
         question: "Was kostet eine Dachinspektion mit der Drohne?",
         answer:
-          "Eine Immobilien-Inspektion mit Dach und Fassade beginnt bei 299 €, eine Bauwerksprüfung nach VDI 6200 bei 449 €. Der genaue Preis hängt von Größe und Zugänglichkeit des Gebäudes ab. Ihr Angebot erhalten Sie in der Regel innerhalb von 24–48 Stunden.",
+          "Eine Immobilien-Inspektion mit Dach und Fassade beginnt bei 299 €, eine Bauwerksprüfung nach VDI 6200 bei 449 €, jeweils zzgl. 19 % MwSt. Der genaue Preis hängt von Größe und Zugänglichkeit des Gebäudes ab. Ihr Angebot erhalten Sie in der Regel innerhalb von 24–48 Stunden.",
       },
       {
         question: "Ist eine Drohne günstiger als ein Gerüst?",
@@ -229,10 +250,11 @@ export const leistungen: Leistung[] = [
   },
   {
     slug: "drohnenvermessung",
+    abPreis: "ab 399 € zzgl. MwSt.",
     navName: "3D-Vermessung",
     metaTitle: "Drohnenvermessung & 3D-Aufmaß mit RTK | Luftraum247 Hannover",
     metaDescription:
-      "Drohnenvermessung mit RTK-Genauigkeit von ±2 cm: Orthomosaik ab 399 €, 3D-Modell ab 499 €, Volumen- und Flächenberechnung. Für Bau, Planung und Bestand.",
+      "Drohnenvermessung mit RTK-Genauigkeit von ±2 cm: Orthomosaik ab 399 €, 3D-Modell ab 449 € (netto), Volumen- und Flächenberechnung. Für Bau, Planung und Bestand.",
     h1: "Drohnenvermessung und 3D-Aufmaß",
     intro:
       "Ein Bauleiter braucht aktuelle Flächen, Volumen und Bestandsdaten, und zwar schnell. Mit RTK-Drohnen erfassen wir Gelände, Baustellen und Gebäude in einem Flug und liefern daraus zentimetergenaue Orthomosaike, 3D-Modelle und digitale Aufmaße.",
@@ -266,7 +288,8 @@ export const leistungen: Leistung[] = [
     pakete: [
       {
         name: "2D-Paket",
-        preis: "Ab 399 €",
+        preis: "Ab 399 € zzgl. MwSt.",
+        brutto: "474,81 € inkl. 19 % MwSt.",
         text: "2D-Orthomosaik mit RTK-Technologie, Preisstaffelung nach Flächengröße.",
         punkte: [
           "RTK-Technologie mit ±2 cm Genauigkeit",
@@ -277,7 +300,8 @@ export const leistungen: Leistung[] = [
       },
       {
         name: "3D-Paket",
-        preis: "Ab 499 €",
+        preis: "Ab 449 € zzgl. MwSt.",
+        brutto: "534,31 € inkl. 19 % MwSt.",
         text: "3D-Modelle für Dokumentation und Analyse, Preisstaffelung nach Flächen- bzw. Gebäudegröße.",
         punkte: [
           "RTK-Technologie mit ±2 cm Genauigkeit",
@@ -307,7 +331,7 @@ export const leistungen: Leistung[] = [
       {
         question: "Was kostet eine Drohnenvermessung?",
         answer:
-          "Ein 2D-Orthomosaik beginnt bei 399 €, ein 3D-Modell bei 499 €. Digitale Aufmaße mit Volumenberechnung bieten wir auf Anfrage an, der Preis hängt von Fläche und Intervall ab.",
+          "Ein 2D-Orthomosaik beginnt bei 399 €, ein 3D-Modell bei 449 €, jeweils zzgl. 19 % MwSt. Digitale Aufmaße mit Volumenberechnung bieten wir auf Anfrage an, der Preis hängt von Fläche und Intervall ab.",
       },
       {
         question: "In welchen Formaten erhalte ich die Daten?",
@@ -324,10 +348,11 @@ export const leistungen: Leistung[] = [
   },
   {
     slug: "indoor-inspektion",
+    abPreis: "ab 299 € zzgl. MwSt.",
     navName: "Indoor-Inspektion & Rauchmelder",
     metaTitle: "Indoor-Drohneninspektion & Rauchmelderprüfung DIN 14676 | Luftraum247",
     metaDescription:
-      "Drohneninspektion in Hallen, Lagern und schwer zugänglichen Räumen ab 399 € und Rauchmelderprüfung nach DIN 14676 als Hybrid-Lösung ab 299 €. Ohne Hubsteiger, ohne langen Stillstand.",
+      "Drohneninspektion in Hallen, Lagern und schwer zugänglichen Räumen ab 399 € und Rauchmelderprüfung nach DIN 14676 als Hybrid-Lösung ab 299 € (netto). Ohne Hubsteiger, ohne langen Stillstand.",
     h1: "Indoor-Inspektion und Rauchmelderprüfung per Drohne",
     intro:
       "In Industriehallen und Lagern hängen Dachkonstruktion, Leitungen und Rauchmelder oft viele Meter hoch. Statt Hubsteiger und Absperrung fliegen wir mit speziellen Indoor-Drohnen dorthin, dokumentieren den Zustand und halten den Betrieb so wenig wie möglich auf.",
@@ -361,7 +386,8 @@ export const leistungen: Leistung[] = [
     pakete: [
       {
         name: "Indoor-Inspektion Basic",
-        preis: "Ab 399 €",
+        preis: "Ab 399 € zzgl. MwSt.",
+        brutto: "474,81 € inkl. 19 % MwSt.",
         text: "Grundpaket für Inspektion und Dokumentation in Innenräumen.",
         punkte: [
           "Industriehallen, Lager und Logistikzentren",
@@ -372,7 +398,8 @@ export const leistungen: Leistung[] = [
       },
       {
         name: "Rauchmelderprüfung nach DIN 14676",
-        preis: "Ab 299 €",
+        preis: "Ab 299 € zzgl. MwSt.",
+        brutto: "355,81 € inkl. 19 % MwSt.",
         text: "Hybrid-Lösung für Großbetriebe mit minimaler Betriebsstörung.",
         punkte: [
           "Drohnengestützte Ersterfassung",
@@ -392,7 +419,7 @@ export const leistungen: Leistung[] = [
       {
         question: "Was kostet eine Indoor-Inspektion?",
         answer:
-          "Die Indoor-Inspektion Basic beginnt bei 399 €, die Rauchmelderprüfung nach DIN 14676 bei 299 €. Der genaue Preis hängt von Hallengröße und Anzahl der Melder ab.",
+          "Die Indoor-Inspektion Basic beginnt bei 399 €, die Rauchmelderprüfung nach DIN 14676 bei 299 €, jeweils zzgl. 19 % MwSt. Der genaue Preis hängt von Hallengröße und Anzahl der Melder ab.",
       },
       {
         question: "Muss der Betrieb während der Inspektion ruhen?",

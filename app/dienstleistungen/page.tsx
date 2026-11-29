@@ -46,7 +46,7 @@ export default function DienstleistungenPage() {
     {
       id: "3d-paket",
       title: "3D Paket Hannover",
-      price: "Ab €499,-*",
+      price: "Ab €449,-*",
       shortDescription: "Erstellen von 3D-Modellen mit RTK-Technologie in Hannover",
       image:
         "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/3D%20Paket.jpg-OxhykYxVYTAXR4DcewPlb3Grt59enb.jpeg",
@@ -90,7 +90,7 @@ export default function DienstleistungenPage() {
     {
       id: "pv-thermografie-basis",
       title: "PV-Thermografie Basis Hannover",
-      price: "Ab 199€ (Privat) / Ab 299€ (Gewerblich)",
+      price: "Ab 199€ (Privat, 236,81€ inkl. MwSt.) / Ab 299€ (Gewerblich), zzgl. MwSt.",
       shortDescription: "PV-Thermografie für Einfamilienhäuser und Kleingewerbe mit 0-20kWp in Hannover",
       image:
         "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/DJI-M30-Profi-Drohne-im-Test-13.jpg-JhAu9YaJULprA1Ue3Ok4GtZCr6C8Ec.jpeg",
@@ -107,9 +107,28 @@ export default function DienstleistungenPage() {
       `,
     },
     {
+      id: "pv-thermografie-gewerbe",
+      title: "PV-Thermografie Gewerbe Hannover",
+      price: "Ab 549€",
+      shortDescription: "PV-Thermografie für gewerbliche Anlagen mit 21-100kWp in Hannover",
+      image: "/solar-farm-inspection.webp",
+      content: `
+        <p>Professionelle PV-Thermografie für gewerbliche Dachanlagen von 21 bis 100 kWp nach DIN VDE V 0126-23-3 (Thermografie). Der Preis richtet sich nach der Anlagengröße in kWp. Für größere Anlagen erstellen wir ein individuelles Angebot.</p>
+        <h4 class="text-lg font-semibold mt-4 mb-2 text-white">Leistungsumfang:</h4>
+        <ul class="list-disc pl-5 space-y-1 text-gray-300">
+          <li>Thermografische Inspektion der kompletten Anlage</li>
+          <li>Nachbearbeitung der Wärmebildaufnahmen</li>
+          <li>Mehrseitiges PDF-Übergabeprotokoll</li>
+          <li>Hotspot-Identifikation mit Modulzuordnung</li>
+          <li>Handlungsempfehlungen</li>
+          <li>10% Kombi-Rabatt in Verbindung mit Reinigung oder Wartungsvertrag</li>
+        </ul>
+      `,
+    },
+    {
       id: "gebaude-thermografie",
       title: "Gebäude-Thermografie Hannover",
-      price: "Ab 499€",
+      price: "Ab 389€",
       shortDescription: "Energieeffizienz-Analyse für Gebäude bis 5000m² in Hannover",
       image: "/thermal-drone-inspection.png",
       content: `
@@ -142,6 +161,7 @@ export default function DienstleistungenPage() {
           <li>Professionelle Wartung und Reinigung</li>
           <li>Elektrotechnische Prüfung durch zertifizierte Partner</li>
           <li>Flexible Wartungsverträge</li>
+          <li>10% Kombi-Rabatt auf Thermografie + Reinigung oder bei Wartungsvertrag</li>
         </ul>
       `,
     },
@@ -396,6 +416,10 @@ export default function DienstleistungenPage() {
             <p className="text-xl md:text-2xl mb-8 text-gray-300">
               Ihr lokaler Experte für professionelle Drohnen-Dienstleistungen in Hannover und der Region. Entdecken Sie unser umfassendes Angebot für verschiedene Branchen und
               Anwendungsbereiche
+            </p>
+            <p className="text-sm text-gray-400">
+              Alle Preise sind Ab-Preise netto zzgl. 19 % MwSt. Die komplette Übersicht mit Bruttopreisen finden Sie unter{" "}
+              <Link href="/preise" className="text-blue-400 hover:underline">Preise</Link>.
             </p>
           </div>
         </div>

@@ -21,18 +21,8 @@ const ablauf = [
   { titel: "Ergebnis", text: "Bericht, Bilder und Daten digital, mit Handlungsempfehlungen." },
 ]
 
-/** Kleinster Ab-Preis eines Pakets, z. B. "Ab 199 €" -> 199 */
-const abPreis = (l: Leistung) => {
-  const zahlen = l.pakete
-    .map((p) => p.preis.match(/(\d[\d.]*)\s*€/))
-    .filter(Boolean)
-    .map((m) => Number(m![1].replace(".", "")))
-  return zahlen.length ? Math.min(...zahlen) : null
-}
-
 export default function LeistungPage({ leistung: l }: { leistung: Leistung }) {
   const url = `${SITE}/${l.slug}`
-  const minPreis = abPreis(l)
   const verwandt = l.verwandt.map(getLeistung).filter(Boolean) as Leistung[]
 
   const serviceSchema = {
@@ -46,16 +36,6 @@ export default function LeistungPage({ leistung: l }: { leistung: Leistung }) {
       { "@type": "Country", name: "Deutschland" },
     ],
     provider: { "@id": `${SITE}/#organization` },
-    ...(minPreis
-      ? {
-          offers: {
-            "@type": "AggregateOffer",
-            priceCurrency: "EUR",
-            lowPrice: minPreis,
-            url,
-          },
-        }
-      : {}),
   }
   const faqSchema = {
     "@context": "https://schema.org",
@@ -100,11 +80,9 @@ export default function LeistungPage({ leistung: l }: { leistung: Leistung }) {
                   Kostenloses Angebot anfordern <ChevronRight className="ml-1 h-5 w-5" />
                 </Link>
               </Button>
-              {minPreis && (
-                <p className="text-zinc-300">
-                  Pakete ab <span className="text-2xl font-bold text-white">{minPreis} €</span>
-                </p>
-              )}
+              <p className="text-zinc-300">
+                Pakete <span className="text-2xl font-bold text-white">{l.abPreis}</span>
+              </p>
             </div>
           </div>
         </div>
@@ -176,7 +154,7 @@ export default function LeistungPage({ leistung: l }: { leistung: Leistung }) {
         <div className="container mx-auto px-4">
           <h2 className="mb-3 text-3xl font-bold">Pakete und Preise</h2>
           <p className="mb-10 max-w-2xl text-zinc-400">
-            Transparente Ab-Preise. Den genauen Preis für Ihr Objekt erhalten Sie nach einer kurzen Anfrage, innerhalb von
+            Transparente Ab-Preise, netto zzgl. 19 % MwSt. Den genauen Preis für Ihr Objekt erhalten Sie nach einer kurzen Anfrage, innerhalb von
             24–48 Stunden.
           </p>
           <div className={`grid gap-6 ${l.pakete.length === 3 ? "lg:grid-cols-3" : "md:grid-cols-2"}`}>
@@ -192,6 +170,7 @@ export default function LeistungPage({ leistung: l }: { leistung: Leistung }) {
                 )}
                 <h3 className="text-xl font-bold">{p.name}</h3>
                 <p className="mt-2 text-2xl font-bold text-blue-300">{p.preis}</p>
+                {p.brutto && <p className="mt-1 text-sm text-zinc-400">{p.brutto}</p>}
                 <p className="mt-3 text-zinc-300">{p.text}</p>
                 <ul className="mt-5 flex-1 space-y-2">
                   {p.punkte.map((pt) => (

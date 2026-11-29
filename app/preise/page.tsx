@@ -7,11 +7,14 @@ import BreadcrumbSchema from "@/components/breadcrumb-schema"
 export const metadata: Metadata = {
   title: "Preise für Drohneninspektion, Thermografie & Vermessung | Luftraum247",
   description:
-    "Was kostet eine Drohneninspektion? Alle Pakete mit Ab-Preisen: PV-Thermografie ab 199 €, Dachinspektion ab 299 €, Vermessung ab 399 €. Anfahrt bis 30 km ab Hannover kostenfrei.",
+    "Was kostet eine Drohneninspektion? Alle Pakete mit Ab-Preisen: PV-Thermografie ab 199 €, Dachinspektion ab 299 €, Vermessung ab 399 € (netto). Anfahrt bis 30 km ab Hannover kostenfrei.",
   alternates: { canonical: "/preise" },
 }
 
 type Zeile = { name: string; preis: string; info: string }
+
+const brutto = (netto: number) =>
+  (netto * 1.19).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €"
 type Gruppe = { titel: string; link?: string; zeilen: Zeile[] }
 
 // Preise aus den Paketen auf /dienstleistungen
@@ -20,9 +23,10 @@ const gruppen: Gruppe[] = [
     titel: "PV-Anlagen und Thermografie",
     link: "/pv-thermografie",
     zeilen: [
-      { name: "PV-Thermografie Basis (0–20 kWp)", preis: "ab 199 € privat / ab 299 € gewerblich", info: "Nach DIN VDE V 0126-23-3, PDF-Protokoll, Handlungsempfehlungen" },
-      { name: "Solar Care Plus", preis: "auf Anfrage", info: "Thermografie, Reinigung und Prüfung aus einer Hand, Wartungsverträge" },
-      { name: "Gebäude-Thermografie (bis 5.000 m²)", preis: "ab 499 €", info: "Wärmeverluste finden, Sanierung planen" },
+      { name: "PV-Thermografie Basis (0–20 kWp)", preis: "ab 199 € privat / 299 € gewerbl.", info: "Nach DIN VDE V 0126-23-3, PDF-Protokoll, Handlungsempfehlungen" },
+      { name: "PV-Thermografie Gewerbe (21–100 kWp)", preis: "ab 549 €", info: "Nach DIN VDE V 0126-23-3, Modulzuordnung, PDF-Protokoll" },
+      { name: "Solar Care Plus", preis: "auf Anfrage", info: "Thermografie, Reinigung und Prüfung aus einer Hand, 10 % Kombi-Rabatt" },
+      { name: "Gebäude-Thermografie (bis 5.000 m²)", preis: "ab 389 €", info: "Wärmeverluste finden, Sanierung planen" },
     ],
   },
   {
@@ -39,7 +43,7 @@ const gruppen: Gruppe[] = [
     link: "/drohnenvermessung",
     zeilen: [
       { name: "2D-Paket (Orthomosaik)", preis: "ab 399 €", info: "RTK ±2 cm, Passpunkte inklusive, Cloud-Zugang" },
-      { name: "3D-Paket (3D-Modell)", preis: "ab 499 €", info: "RTK ±2 cm, Passpunkte inklusive, Cloud-Zugang" },
+      { name: "3D-Paket (3D-Modell)", preis: "ab 449 €", info: "RTK ±2 cm, Passpunkte inklusive, Cloud-Zugang" },
       { name: "3D Digitales Aufmaß", preis: "auf Anfrage", info: "Flächen, Volumen, Füllmengen, Geländemodell" },
     ],
   },
@@ -75,7 +79,7 @@ const faktoren = [
   "Größe der Fläche, des Gebäudes oder der Anlage (m² bzw. kWp)",
   "Zugänglichkeit und Flugbedingungen vor Ort",
   "Gewünschter Bericht: Fotodokumentation, Normprotokoll oder 3D-Modell",
-  "Einmaliger Auftrag oder regelmäßige Inspektion",
+  "Einmaliger Auftrag oder regelmäßige Inspektion: 10 % Kombi-Rabatt auf Thermografie + Reinigung oder bei Wartungsvertrag",
   "Anfahrt: bis 30 km ab Hannover kostenfrei",
 ]
 
@@ -95,7 +99,7 @@ export default function PreisePage() {
         <div className="mb-12 max-w-3xl">
           <h1 className="mb-6 text-4xl font-bold leading-tight md:text-6xl">Was kostet eine Drohneninspektion?</h1>
           <p className="text-lg text-zinc-300 md:text-xl">
-            Hier finden Sie alle Pakete mit Ab-Preisen. So wissen Sie vorab, womit Sie rechnen können. Ihr genaues Angebot
+            Hier finden Sie alle Pakete mit Ab-Preisen (netto zzgl. 19 % MwSt.). So wissen Sie vorab, womit Sie rechnen können. Ihr genaues Angebot
             erhalten Sie nach einer kurzen Anfrage innerhalb von 24–48 Stunden, die Erstberatung ist kostenlos.
           </p>
         </div>
@@ -118,7 +122,13 @@ export default function PreisePage() {
                       <p className="font-semibold">{z.name}</p>
                       <p className="text-sm text-zinc-400">{z.info}</p>
                     </div>
-                    <p className="flex-none whitespace-nowrap font-bold text-blue-300">{z.preis}</p>
+                    <div className="flex-none sm:text-right">
+                      <p className="whitespace-nowrap font-bold text-blue-300">{z.preis}</p>
+                      {(() => {
+                        const m = z.preis.match(/ab (\d+) €/)
+                        return m ? <p className="whitespace-nowrap text-xs text-zinc-500">{brutto(Number(m[1]))} inkl. MwSt.</p> : null
+                      })()}
+                    </div>
                   </li>
                 ))}
               </ul>
@@ -151,7 +161,8 @@ export default function PreisePage() {
         </section>
 
         <p className="mt-8 text-sm text-zinc-500">
-          Alle Angaben sind Ab-Preise. Der endgültige Preis richtet sich nach Umfang und Objekt und steht in Ihrem Angebot.
+          Alle Preise sind Ab-Preise in Euro, netto zuzüglich 19 % MwSt. Darunter steht jeweils der Bruttopreis inklusive
+          MwSt. Der endgültige Preis richtet sich nach Umfang und Objekt und steht in Ihrem Angebot.
         </p>
       </div>
     </main>

@@ -8,6 +8,7 @@ import TestimonialsCarousel from "@/components/testimonials-carousel"
 import FAQSchema from "@/components/faq-schema"
 import ProvenExpertSeal from "@/components/proven-expert-seal"
 import { faqItems } from "@/lib/faq-items"
+import Weihnachtsgruss from "@/components/weihnachten/weihnachtsgruss"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
@@ -75,6 +76,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Weihnachtsgruß 2026/2027 – blendet sich nach dem 4. Januar selbst aus */}
+      <Weihnachtsgruss />
 
       {/* Services Section */}
       <section className="py-20 bg-zinc-900">

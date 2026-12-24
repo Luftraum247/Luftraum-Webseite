@@ -164,3 +164,20 @@ body {
 .blog-inhalt th { background: rgb(24 24 27); color: #fff; }
 .blog-inhalt hr { border-color: rgb(63 63 70); margin: 2.5em 0; }
 .blog-inhalt code { background: rgb(39 39 42); padding: 0.1em 0.35em; border-radius: 0.25rem; font-size: 0.9em; }
+
+/* Weihnachten 2026/2027: Schneefall (siehe components/weihnachten) */
+@keyframes schneefall {
+  from { transform: translate3d(0, -12px, 0); }
+  to { transform: translate3d(var(--schnee-drift, 0px), 100vh, 0); }
+}
+.schneeflocke {
+  position: absolute;
+  top: 0;
+  border-radius: 9999px;
+  background: #fff;
+  animation: schneefall linear infinite;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .schneefall { display: none; }
+}

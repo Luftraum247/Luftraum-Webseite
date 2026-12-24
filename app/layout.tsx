@@ -8,6 +8,7 @@ import ScrollToTop from "@/components/scroll-to-top"
 import SchemaOrg from "@/components/schema-org"
 import StickyContactBar from "@/components/sticky-contact-bar"
 import OpinlyAnalytics from "@/components/opinly-analytics"
+import Schneefall from "@/components/weihnachten/schneefall"
 
 const inter = Inter({ subsets: ["latin"] })
 
@@ -71,6 +72,7 @@ export default function RootLayout({
       <body className={inter.className}>
         <Navbar />
         <StickyContactBar />
+        <Schneefall />
         {children}
         <Footer />
         <ScrollToTop />

@@ -107,8 +107,8 @@ export default function Home() {
             <div className="bg-zinc-800 rounded-lg overflow-hidden transition-transform hover:scale-[1.02] group">
               <div className="h-56 relative overflow-hidden">
                 <Image
-                  src="/3d-vermessung-kartierung-02.png"
-                  alt="3D-Punktwolke und Vermessung eines Gebäudes mit farblich hervorgehobenen Strukturen"
+                  src="/3d-modell-schulcampus.jpg"
+                  alt="3D-Modell eines Schulcampus aus einer Drohnenvermessung von Luftraum247"
                   fill
                   sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                   className="object-cover group-hover:scale-110 transition-transform duration-500"

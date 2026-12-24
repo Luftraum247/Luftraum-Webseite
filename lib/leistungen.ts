@@ -258,8 +258,8 @@ export const leistungen: Leistung[] = [
     h1: "Drohnenvermessung und 3D-Aufmaß",
     intro:
       "Ein Bauleiter braucht aktuelle Flächen, Volumen und Bestandsdaten, und zwar schnell. Mit RTK-Drohnen erfassen wir Gelände, Baustellen und Gebäude in einem Flug und liefern daraus zentimetergenaue Orthomosaike, 3D-Modelle und digitale Aufmaße.",
-    bild: "/3d-vermessung-kartierung-02.png",
-    bildAlt: "3D-Modell und Orthomosaik aus einer Drohnenvermessung",
+    bild: "/3d-modell-schulcampus.jpg",
+    bildAlt: "3D-Modell eines Schulcampus aus einer Drohnenvermessung von Luftraum247",
     vorteile: [
       {
         titel: "±2 cm Genauigkeit",

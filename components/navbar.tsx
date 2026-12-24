@@ -5,10 +5,13 @@ import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Menu, X } from "lucide-react"
+import Weihnachtsmuetze from "@/components/weihnachten/weihnachtsmuetze"
+import { useWeihnachtszeit } from "@/components/weihnachten/use-weihnachtszeit"
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const pathname = usePathname()
+  const weihnachtszeit = useWeihnachtszeit()
 
   // Close mobile menu when changing routes
   useEffect(() => {
@@ -20,7 +23,7 @@ export default function Navbar() {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
-          <Link href="/" className="flex items-center">
+          <Link href="/" className="relative flex items-center">
             <Image
               src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/cropped-logo-web-eQsIxjFY5YXLGz2AV1ztikm7VmQ69g.png"
               alt="Luftraum247 Logo"
@@ -28,6 +31,10 @@ export default function Navbar() {
               height={50}
               className="h-auto"
             />
+            {/* Rote Mütze auf dem Zahnrad des Logos, nur in der Weihnachtszeit */}
+            {weihnachtszeit && (
+              <Weihnachtsmuetze className="pointer-events-none absolute left-[80%] top-[-8%] w-[19%] rotate-[14deg] drop-shadow" />
+            )}
           </Link>
 
           {/* Spacer to push nav and button to the right */}

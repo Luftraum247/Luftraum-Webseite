@@ -181,6 +181,59 @@ body {
   animation: schneefall linear infinite;
   will-change: transform;
 }
+/* Schnee sammelt sich auf Knöpfen und wird alle 18 s abgeschüttelt */
+:has(> .schneehaube) {
+  position: relative;
+  isolation: isolate; /* hält den Schnee vor der Knopffläche, aber hinter der Beschriftung */
+  animation: knopf-schuetteln 18s linear var(--versatz, 0s) infinite;
+}
+:has(> .schneehaube[data-versatz="0"]) { --versatz: -9s; }
+:has(> .schneehaube[data-versatz="1"]) { --versatz: -4s; }
+:has(> .schneehaube[data-versatz="2"]) { --versatz: -12s; }
+.schneehaube {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.schneehaube > .schneehaube-form {
+  position: absolute;
+  left: -1%;
+  bottom: calc(100% - 4px);
+  width: 102%;
+  height: 13px;
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 1px 1px rgb(15 40 80 / 0.45));
+  animation: schnee-sammeln 18s linear var(--versatz, 0s) infinite;
+}
+.schneebrocken {
+  position: absolute;
+  top: -5px;
+  border-radius: 9999px;
+  background: #f4f9ff;
+  opacity: 0;
+  animation: schnee-abfallen 18s linear var(--versatz, 0s) infinite;
+}
+@keyframes knopf-schuetteln {
+  0%, 88%, 93%, 100% { transform: none; }
+  88.6%, 89.8%, 91% { transform: translateX(-2.5px) rotate(-1deg); }
+  89.2%, 90.4%, 91.6% { transform: translateX(2.5px) rotate(1deg); }
+  92.3% { transform: translateX(-1px); }
+}
+@keyframes schnee-sammeln {
+  0% { transform: scaleY(0); opacity: 0; }
+  8% { transform: scaleY(0.15); opacity: 1; }
+  75%, 89.5% { transform: scaleY(1); opacity: 1; }
+  91% { transform: translateY(4px) scaleY(0.25); opacity: 0; }
+  100% { transform: scaleY(0); opacity: 0; }
+}
+@keyframes schnee-abfallen {
+  0%, 89.5% { transform: none; opacity: 0; animation-timing-function: ease-in; }
+  90% { transform: none; opacity: 1; animation-timing-function: ease-in; }
+  95% { transform: translate(var(--drift), 58px); opacity: 0; }
+  100% { transform: translate(var(--drift), 58px); opacity: 0; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .schneefall { display: none; }
+  .schneefall, .schneebrocken { display: none; }
+  :has(> .schneehaube), .schneehaube > .schneehaube-form { animation: none; }
 }

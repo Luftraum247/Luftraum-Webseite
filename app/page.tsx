@@ -9,6 +9,7 @@ import FAQSchema from "@/components/faq-schema"
 import ProvenExpertSeal from "@/components/proven-expert-seal"
 import { faqItems } from "@/lib/faq-items"
 import Schneefall from "@/components/weihnachten/schneefall"
+import Schneehaube from "@/components/weihnachten/schneehaube"
 import Weihnachtsgruss from "@/components/weihnachten/weihnachtsgruss"
 import type { Metadata } from "next"
 
@@ -59,14 +60,20 @@ export default function Home() {
               </p>
               <div className="flex flex-col sm:flex-row gap-4 mb-8 lg:mb-0">
                 <Button className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-6 text-lg" asChild>
-                  <Link href="/dienstleistungen">Unsere Dienstleistungen</Link>
+                  <Link href="/dienstleistungen">
+                    Unsere Dienstleistungen
+                    <Schneehaube versatz={0} />
+                  </Link>
                 </Button>
                 <Button
                   variant="outline"
                   className="border-blue-600 text-blue-400 hover:bg-blue-900/20 px-8 py-6 text-lg bg-transparent"
                   asChild
                 >
-                  <Link href="/kontakt#kontaktformular">Angebot in 24h anfordern</Link>
+                  <Link href="/kontakt#kontaktformular">
+                    Angebot in 24h anfordern
+                    <Schneehaube versatz={1} />
+                  </Link>
                 </Button>
               </div>
             </div>
@@ -384,7 +391,10 @@ export default function Home() {
               </p>
               <div className="flex flex-col sm:flex-row gap-4 mt-8">
                 <Button className="bg-blue-600 hover:bg-blue-700 text-white" asChild>
-                  <Link href="/dienstleistungen">Mehr über uns</Link>
+                  <Link href="/dienstleistungen">
+                    Mehr über uns
+                    <Schneehaube versatz={2} />
+                  </Link>
                 </Button>
               </div>
             </div>
@@ -409,7 +419,10 @@ export default function Home() {
             Kontaktieren Sie uns noch heute für ein unverbindliches Angebot oder eine Beratung zu Ihrem Projekt
           </p>
           <Button className="bg-white text-blue-600 hover:bg-gray-100 px-8 py-6 text-lg" asChild>
-            <Link href="/kontakt#kontaktformular">Angebot in 24h anfordern</Link>
+            <Link href="/kontakt#kontaktformular">
+              Angebot in 24h anfordern
+              <Schneehaube versatz={0} />
+            </Link>
           </Button>
         </div>
       </section>

@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button"
 import ReferencesCarousel from "@/components/references-carousel"
 import TestimonialsCarousel from "@/components/testimonials-carousel"
 import FAQSchema from "@/components/faq-schema"
+import ProjektHighlights from "@/components/projekt-highlights"
 import ProvenExpertSeal from "@/components/proven-expert-seal"
 import { faqItems } from "@/lib/faq-items"
 import Schneefall from "@/components/weihnachten/schneefall"
@@ -88,6 +89,8 @@ export default function Home() {
 
       {/* Weihnachtsgruß 2026/2027 – blendet sich nach dem 4. Januar selbst aus */}
       <Weihnachtsgruss />
+
+      <ProjektHighlights />
 
       {/* Services Section */}
       <section className="py-20 bg-zinc-900">

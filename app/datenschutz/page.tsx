@@ -227,6 +227,30 @@ export default function DatenschutzPage() {
               <Abschnitt titel="10. Automatisierte Entscheidungen">
                 <p>Wir verwenden keine automatisierte Entscheidungsfindung und kein Profiling.</p>
               </Abschnitt>
+              <Abschnitt titel="11. KI-Assistent „Lotse“">
+                <p>
+                  Auf unserer Website können Sie dem KI-Assistenten „Lotse“ Fragen zu unseren Leistungen stellen. Die
+                  Nutzung ist freiwillig. Wenn Sie eine Frage absenden, verarbeiten wir Ihre Eingaben und den bisherigen
+                  Gesprächsverlauf, um die Antwort zu erzeugen. Dazu übermitteln wir diese Inhalte an unseren
+                  Dienstleister Anthropic PBC (USA), der die Antwort mit dem Sprachmodell „Claude“ erstellt. Zur Abwehr
+                  von Missbrauch verarbeiten wir außerdem kurzzeitig Ihre IP-Adresse.
+                </p>
+                <p>
+                  Der Gesprächsverlauf wird nur in Ihrem Browser gehalten und geht beim Neuladen der Seite verloren; wir
+                  speichern ihn nicht. Anthropic speichert Ein- und Ausgaben nach eigenen Angaben bis zu 30 Tage und
+                  verwendet sie nicht zum Training seiner Modelle. Bitte geben Sie im Chat keine vertraulichen oder
+                  personenbezogenen Daten ein; für Anfragen nutzen Sie das Kontaktformular.
+                </p>
+                <p>
+                  Rechtsgrundlage ist unser berechtigtes Interesse an einer schnellen Beantwortung von Fragen (Art. 6
+                  Abs. 1 lit. f DSGVO) bzw. Art. 6 Abs. 1 lit. b DSGVO, wenn Ihre Frage auf einen Vertragsschluss
+                  gerichtet ist. Die Übermittlung in die USA erfolgt auf Grundlage der Standardvertragsklauseln der
+                  EU-Kommission. Die Antworten des Assistenten sind unverbindlich; verbindlich ist allein unser Angebot.
+                  Weitere Informationen:{" "}
+                  <ExternerLink href="https://www.anthropic.com/legal/privacy">Datenschutzerklärung von Anthropic</ExternerLink>
+                  .
+                </p>
+              </Abschnitt>
 
               <p className="text-sm text-gray-400 pt-4 border-t border-zinc-700">Stand: 29.11.2026</p>
             </div>

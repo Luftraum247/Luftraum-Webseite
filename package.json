@@ -10,6 +10,7 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
     "@hookform/resolvers": "^3.10.0",
     "@opinly/backend": "^1.10.1",
     "@opinly/next": "^1.10.1",

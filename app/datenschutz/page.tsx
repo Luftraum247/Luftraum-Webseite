@@ -232,19 +232,22 @@ export default function DatenschutzPage() {
                   Auf unserer Website können Sie dem KI-Assistenten „Lotse“ Fragen zu unseren Leistungen stellen. Die
                   Nutzung ist freiwillig. Wenn Sie eine Frage absenden, verarbeiten wir Ihre Eingaben und den bisherigen
                   Gesprächsverlauf, um die Antwort zu erzeugen. Dazu übermitteln wir diese Inhalte an unseren
-                  Dienstleister Anthropic PBC (USA), der die Antwort mit dem Sprachmodell „Claude“ erstellt. Zur Abwehr
-                  von Missbrauch verarbeiten wir außerdem kurzzeitig Ihre IP-Adresse.
+                  Auftragsverarbeiter Anthropic Ireland, Limited (Irland), der die Antwort mit dem Sprachmodell „Claude“
+                  erstellt. Dabei können Daten auch in den USA verarbeitet werden. Zur Abwehr von Missbrauch verarbeiten
+                  wir außerdem kurzzeitig Ihre IP-Adresse.
                 </p>
                 <p>
                   Der Gesprächsverlauf wird nur in Ihrem Browser gehalten und geht beim Neuladen der Seite verloren; wir
-                  speichern ihn nicht. Anthropic speichert Ein- und Ausgaben nach eigenen Angaben bis zu 30 Tage und
-                  verwendet sie nicht zum Training seiner Modelle. Bitte geben Sie im Chat keine vertraulichen oder
+                  speichern ihn nicht. Anthropic löscht Ein- und Ausgaben nach eigenen Angaben in der Regel innerhalb von
+                  30 Tagen und verwendet sie nicht zum Training seiner Modelle. Stuft ein automatisches Sicherheitssystem
+                  Inhalte als möglichen Missbrauch ein, können sie bis zu 2 Jahre gespeichert werden; gesetzliche
+                  Pflichten können ebenfalls eine längere Speicherung erfordern. Bitte geben Sie im Chat keine vertraulichen oder
                   personenbezogenen Daten ein; für Anfragen nutzen Sie das Kontaktformular.
                 </p>
                 <p>
                   Rechtsgrundlage ist unser berechtigtes Interesse an einer schnellen Beantwortung von Fragen (Art. 6
                   Abs. 1 lit. f DSGVO) bzw. Art. 6 Abs. 1 lit. b DSGVO, wenn Ihre Frage auf einen Vertragsschluss
-                  gerichtet ist. Die Übermittlung in die USA erfolgt auf Grundlage der Standardvertragsklauseln der
+                  gerichtet ist. Eine Übermittlung in die USA erfolgt auf Grundlage der Standardvertragsklauseln der
                   EU-Kommission. Die Antworten des Assistenten sind unverbindlich; verbindlich ist allein unser Angebot.
                   Weitere Informationen:{" "}
                   <ExternerLink href="https://www.anthropic.com/legal/privacy">Datenschutzerklärung von Anthropic</ExternerLink>

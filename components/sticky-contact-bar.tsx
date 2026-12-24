@@ -2,6 +2,7 @@ import Link from "next/link"
 import { FileText, Mail, MessageCircle } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
+import Schneehaube from "@/components/weihnachten/schneehaube"
 
 const EMAIL = "info@luftraum247.de"
 const WHATSAPP_NUMBER_INTL = "491631902432"
@@ -20,6 +21,7 @@ export default function StickyContactBar() {
           <a href={`mailto:${EMAIL}`} aria-label="E-Mail senden">
             <Mail />
             E-Mail
+            <Schneehaube versatz={1} />
           </a>
         </Button>
 
@@ -36,6 +38,7 @@ export default function StickyContactBar() {
           >
             <MessageCircle />
             WhatsApp
+            <Schneehaube versatz={2} />
           </a>
         </Button>
 
@@ -43,6 +46,7 @@ export default function StickyContactBar() {
           <Link href={OFFER_HREF} aria-label="Angebot anfordern">
             <FileText />
             Angebot anfordern
+            <Schneehaube versatz={0} />
           </Link>
         </Button>
       </div>
@@ -52,6 +56,7 @@ export default function StickyContactBar() {
         <Button asChild size="icon" variant="outline" className="border-zinc-700 bg-transparent text-white">
           <a href={`mailto:${EMAIL}`} aria-label="E-Mail senden">
             <Mail />
+            <Schneehaube versatz={1} />
           </a>
         </Button>
 
@@ -63,6 +68,7 @@ export default function StickyContactBar() {
             aria-label="WhatsApp Chat öffnen"
           >
             <MessageCircle />
+            <Schneehaube versatz={2} />
           </a>
         </Button>
 
@@ -70,6 +76,7 @@ export default function StickyContactBar() {
           <Link href={OFFER_HREF} aria-label="Angebot anfordern">
             <FileText />
             Angebot
+            <Schneehaube versatz={0} />
           </Link>
         </Button>
       </div>

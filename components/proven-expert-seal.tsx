@@ -13,9 +13,8 @@ declare global {
 const PROVEN_EXPERT_SCRIPT_SRC = "https://s.provenexpert.net/seals/proseal-v2.js"
 
 // Module-level singleton so the ProvenExpert script is only ever requested
-// once, even though the seal widget is mounted twice on the homepage
-// (hero + footer). Every mount awaits the same promise and then renders
-// into its own uniquely-id'd container.
+// once. The script supports a single seal per page and moves it to the last
+// requested container, so never mount two at the same time (see footer-siegel).
 let provenExpertScriptPromise: Promise<void> | null = null
 
 function loadProvenExpertScript(): Promise<void> {

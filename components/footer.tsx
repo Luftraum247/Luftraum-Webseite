@@ -2,7 +2,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone } from "lucide-react"
 import ConsentSettingsLink from "@/components/consent-settings-link"
-import ProvenExpertSeal from "./proven-expert-seal"
+import FooterSiegel from "./footer-siegel"
 
 export default function Footer() {
   return (
@@ -152,7 +152,7 @@ export default function Footer() {
 
             {/* ProvenExpert Seal in Footer */}
             <div className="mt-6">
-              <ProvenExpertSeal widgetContainerId="proSealWidget-footer" />
+              <FooterSiegel />
             </div>
           </div>
         </div>

@@ -12,6 +12,9 @@ const MODELL = "claude-opus-5-6"
 // Grenzen gegen Missbrauch: Die Adresse ist öffentlich und jede Frage kostet Geld.
 const MAX_NACHRICHTEN = 16
 const MAX_ZEICHEN = 1500
+// Eigene Antworten dürfen länger sein. Im Verlauf werden sie gekürzt statt abgelehnt,
+// sonst wäre das Gespräch nach einer langen Antwort blockiert.
+const MAX_ZEICHEN_ANTWORT = 4000
 const ANFRAGEN_PRO_FENSTER = 12
 const FENSTER_MS = 5 * 60 * 1000
 
@@ -51,8 +54,8 @@ function leseNachrichten(daten: unknown): Nachricht[] | null {
     const content = (eintrag as Nachricht)?.content
     if (role !== "user" && role !== "assistant") return null
     if (typeof content !== "string") return null
-    const text = content.trim()
-    if (!text || text.length > MAX_ZEICHEN) return null
+    const text = role === "assistant" ? content.trim().slice(0, MAX_ZEICHEN_ANTWORT).trim() : content.trim()
+    if (!text || (role === "user" && text.length > MAX_ZEICHEN)) return null
     nachrichten.push({ role, content: text })
   }
   if (nachrichten[nachrichten.length - 1].role !== "user") return null

@@ -168,7 +168,10 @@ body {
 /* Weihnachten 2026/2027: Schneefall (siehe components/weihnachten) */
 @keyframes schneefall {
   from { transform: translate3d(0, -12px, 0); }
-  to { transform: translate3d(var(--schnee-drift, 0px), 100vh, 0); }
+  to { transform: translate3d(var(--schnee-drift, 0px), 100cqh, 0); }
+}
+.schneefall {
+  container-type: size;
 }
 .schneeflocke {
   position: absolute;

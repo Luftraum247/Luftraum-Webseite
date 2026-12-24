@@ -8,6 +8,7 @@ import TestimonialsCarousel from "@/components/testimonials-carousel"
 import FAQSchema from "@/components/faq-schema"
 import ProvenExpertSeal from "@/components/proven-expert-seal"
 import { faqItems } from "@/lib/faq-items"
+import Schneefall from "@/components/weihnachten/schneefall"
 import Weihnachtsgruss from "@/components/weihnachten/weihnachtsgruss"
 import type { Metadata } from "next"
 
@@ -44,6 +45,7 @@ export default function Home() {
             priority
           />
           <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/60 to-black"></div>
+          <Schneefall />
         </div>
 
         <div className="container mx-auto px-4 z-10 relative py-0">

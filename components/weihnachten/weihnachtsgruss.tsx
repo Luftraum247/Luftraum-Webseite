@@ -1,5 +1,6 @@
 "use client"
 
+import Schneefall from "./schneefall"
 import { useWeihnachtszeit } from "./use-weihnachtszeit"
 
 // Grußkarte 2026/2027 auf der Startseite. Die animierte Karte liegt als
@@ -9,8 +10,9 @@ export default function Weihnachtsgruss() {
   if (!aktiv) return null
 
   return (
-    <section id="weihnachtsgruss" className="bg-gradient-to-b from-black via-[#071a33] to-zinc-900 py-16 md:py-20">
-      <div className="container mx-auto px-4">
+    <section id="weihnachtsgruss" className="relative bg-gradient-to-b from-black via-[#071a33] to-zinc-900 py-16 md:py-20">
+      <Schneefall />
+      <div className="container relative z-10 mx-auto px-4">
         <div className="mx-auto max-w-3xl text-center">
           <p className="mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-cyan-400">
             Danke für ein starkes Jahr 2026

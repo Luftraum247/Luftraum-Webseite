@@ -27,14 +27,14 @@ const FLOCKEN = Array.from({ length: 36 }, () => {
   } as CSSProperties
 })
 
-// Dezenter Schneefall über der ganzen Seite. Fängt keine Klicks ab und liegt
-// unter Navigation und Kontaktleiste.
+// Dezenter Schneefall im Hintergrund eines Abschnitts. Der Abschnitt braucht
+// `relative`, sein Inhalt `relative z-10`, damit der Schnee hinter dem Text liegt.
 export default function Schneefall() {
   const aktiv = useWeihnachtszeit()
   if (!aktiv) return null
 
   return (
-    <div aria-hidden="true" className="schneefall pointer-events-none fixed inset-0 z-40 overflow-hidden">
+    <div aria-hidden="true" className="schneefall pointer-events-none absolute inset-0 z-0 overflow-hidden">
       {FLOCKEN.map((stil, i) => (
         <span key={i} className="schneeflocke" style={stil} />
       ))}

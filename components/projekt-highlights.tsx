@@ -1,6 +1,7 @@
 import Image from "next/image"
 import Link from "next/link"
-import { ChevronRight, SunMedium } from "lucide-react"
+import { ChevronRight } from "lucide-react"
+import SonnenFlaeche from "@/components/sonnen-flaeche"
 
 // Kennzahlen aus den Projektberichten auf /projekte. Bei Änderungen dort bitte
 // auch hier anpassen.
@@ -26,7 +27,7 @@ const HIGHLIGHTS = [
     zahl: "3 in 1",
     aussage: "Alles aus einer Hand",
     text: "Drohnen-Thermografie, Reinigung und VDE-konforme Prüfung der PV-Anlage, inklusive Dokumentation.",
-    // Eigenes Foto fehlt noch: Das Bild auf /projekte stammt aus Google Maps.
+    // Eigenes Foto fehlt noch.
     bild: null,
     alt: "",
   },
@@ -57,13 +58,7 @@ export default function ProjektHighlights() {
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               ) : (
-                <div className="absolute inset-0 bg-gradient-to-br from-blue-700 to-[#071a33]">
-                  <SunMedium
-                    aria-hidden="true"
-                    strokeWidth={1}
-                    className="absolute -right-6 -top-6 h-48 w-48 text-cyan-300/40 transition-transform duration-500 group-hover:rotate-45"
-                  />
-                </div>
+                <SonnenFlaeche />
               )}
               <div className="absolute inset-0 bg-gradient-to-t from-black from-30% via-black/80 via-65% to-transparent" />
               <div className="relative p-6">

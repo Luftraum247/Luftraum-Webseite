@@ -1,6 +1,7 @@
 import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import BreadcrumbSchema from "@/components/breadcrumb-schema"
+import SonnenFlaeche from "@/components/sonnen-flaeche"
 import type { Metadata } from "next"
 import { Star, ArrowRight } from "lucide-react"
 
@@ -55,7 +56,7 @@ const projects = [
       </ul>
       <p class="mt-4"><strong>Interesse an Solar Care Plus für Ihre PV-Anlage?</strong> Wir beraten persönlich und erstellen ein passendes Konzept für Ihren Anwendungsfall.</p>
     `,
-    image: "/Toyota%20Material%20Handling%20Deutschland.jpeg",
+    image: null, // eigenes Foto fehlt noch
     tags: ["Toyota", "Drohnen-Thermografie", "Visuelle Inspektion", "Reinigung", "VDE-Prüfungen", "Dokumentation"],
   },
   {
@@ -120,12 +121,16 @@ export default function ProjektePage() {
                 className="bg-zinc-800 rounded-lg overflow-hidden shadow-lg border border-zinc-700/50 transition-all duration-300 hover:border-blue-600/50 hover:shadow-blue-500/10 flex flex-col"
               >
                 <div className="relative h-64">
-                  <Image
-                    src={project.image || "/placeholder.svg"}
-                    alt={`Projektbild für ${project.title}`}
-                    fill
-                    className="object-cover"
-                  />
+                  {project.image ? (
+                    <Image
+                      src={project.image}
+                      alt={`Projektbild für ${project.title}`}
+                      fill
+                      className="object-cover"
+                    />
+                  ) : (
+                    <SonnenFlaeche />
+                  )}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
                   <div className="absolute bottom-0 left-0 p-4">
                     <span className="bg-blue-600 text-white px-3 py-1 rounded-md text-sm font-medium">

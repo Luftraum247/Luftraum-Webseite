@@ -11,7 +11,7 @@ import ProvenExpertSeal from "@/components/proven-expert-seal"
 import { faqItems } from "@/lib/faq-items"
 import Schneefall from "@/components/weihnachten/schneefall"
 import Schneehaube from "@/components/weihnachten/schneehaube"
-import Weihnachtsgruss from "@/components/weihnachten/weihnachtsgruss"
+import Neujahrsgruss from "@/components/weihnachten/neujahrsgruss"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
@@ -87,8 +87,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Weihnachtsgruß 2026/2027 – blendet sich nach dem 4. Januar selbst aus */}
-      <Weihnachtsgruss />
+      {/* Neujahrsgruß 2027 – blendet sich nach dem 4. Januar selbst aus */}
+      <Neujahrsgruss />
 
       <ProjektHighlights />
 
